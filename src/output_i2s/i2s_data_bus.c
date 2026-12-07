@@ -320,7 +320,7 @@ void i2s_bus_deinit() {
     free((void*)i2s_state.dma_desc_b);
 
     rtc_clk_apll_coeff_set(0, 0, 0, 8);
-    rtc_clk_apll_enable(true);
+    rtc_clk_apll_enable(false);
 
 #if ESP_IDF_VERSION >= ESP_IDF_VERSION_VAL(6, 0, 0)
     PERIPH_RCC_ATOMIC() {
