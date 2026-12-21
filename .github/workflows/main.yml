@@ -14,8 +14,8 @@ jobs:
       - name: Install clang-format
         run: sudo apt-get update -qq && sudo apt-get install -y -qq clang-format-18
       - run: |
-          which clang-format
-          make format-check
+          which clang-format-18
+          make format-check CLANG_FORMAT=clang-format-18
 
   build:
     runs-on: ubuntu-latest

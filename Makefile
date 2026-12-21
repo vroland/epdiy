@@ -8,6 +8,8 @@ EXPORTED_MODES ?= 1,2,5,16,17
 # Generate waveforms in room temperature range
 EXPORT_TEMPERATURE_RANGE ?= 15,35
 
+CLANG_FORMAT ?= clang-format
+
 FORMATTED_FILES := $(shell git ls-files '*.c' '*.cpp' '*.h' '*.ino' \
 		':!**/.ccls-cache/**' \
 		':!**/.cache/**' \
@@ -33,10 +35,10 @@ clean:
 	rm src/waveforms/eink_*.h
 
 format: 
-	clang-format --style=file -i $(FORMATTED_FILES)
+	$(CLANG_FORMAT) --style=file -i $(FORMATTED_FILES)
 
 format-check:
-	clang-format --style=file --dry-run -Werror $(FORMATTED_FILES)
+	$(CLANG_FORMAT) --style=file --dry-run -Werror $(FORMATTED_FILES)
 
 
 src/waveforms/epdiy_%.h: src/waveforms/epdiy_%.json
