@@ -128,6 +128,26 @@ if args.additional_intervals != None:
 
 intervals = sorted(intervals + add_ints)
 
+def split_at_missing(intervals):
+    """Split the intervals at code points that no font in the font stack has.
+
+    The glyph offset of an interval is the total length of the ones before it,
+    so every code point in an interval must have a glyph.
+    """
+    for i_start, i_end in intervals:
+        start = i_start
+        for code_point in range(i_start, i_end + 1):
+            if any(f.get_char_index(code_point) != 0 for f in font_stack):
+                continue
+            print("Character ", chr(code_point), "(", code_point, ") is not in ", ", ".join(font_files), file=sys.stderr)
+            if start < code_point:
+                yield (start, code_point - 1)
+            start = code_point + 1
+        if start <= i_end:
+            yield (start, i_end)
+
+intervals = list(split_at_missing(intervals))
+
 # ~ print("Intervals are now: ", intervals, file=sys.stderr)
 
 
@@ -188,10 +208,6 @@ def load_glyph(code_point):
 
 for i_start, i_end in intervals:
     for code_point in range(i_start, i_end + 1):
-        # handle missing characters in font file
-        if( face.get_char_index(code_point) == 0 ):
-            print("Character ", chr(code_point), "(", code_point, ") is not in ", font_file, file=sys.stderr)
-            continue
         face = load_glyph(code_point)
         bitmap = face.glyph.bitmap
         pixels = []
